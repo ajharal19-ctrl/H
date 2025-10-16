@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Ajhar Al Rizky</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .cv {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 18px;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+        }
+        
+        .contact-info, .skills, .achievements {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .contact-item, .skill-item, .achievement-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-item i, .skill-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--secondary);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-level {
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+        
+        .achievement-item {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-item i {
+            color: gold;
+            margin-right: 10px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 2;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .about, .education, .hobbies {
+            margin-bottom: 30px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--secondary);
+        }
+        
+        .timeline-date {
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-title {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .hobby-item {
+            display: inline-block;
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cv {
+                flex-direction: column;
+            }
+            
+            .sidebar, .main-content {
+                width: 100%;
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cv">
+            <!-- Header -->
+            <div class="header">
+                <img src="https://via.placeholder.com/150/3498db/ffffff?text=AA" alt="Foto Ajhar Al Rizky" class="profile-img">
+                <h1>Ajhar Al Rizky</h1>
+                <p>Pelajar SMK - Jurusan TJKT</p>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="contact-info">
+                    <h2 class="section-title"><i class="fas fa-address-card"></i> Kontak</h2>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0882150***09</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>ajhar@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Majenang</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-user"></i>
+                        <span>Laki-laki</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span>20 Maret 2009</span>
+                    </div>
+                </div>
+                
+                <div class="skills">
+                    <h2 class="section-title"><i class="fas fa-code"></i> Keahlian</h2>
+                    <div class="skill-item">
+                        <span>Bermain Voli</span>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>Teknologi Jaringan</span>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>Komputer</span>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>Kerja Tim</span>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="achievements">
+                    <h2 class="section-title"><i class="fas fa-trophy"></i> Prestasi</h2>
+                    <div class="achievement-item">
+                        <i class="fas fa-medal"></i>
+                        <span>Juara 1 Lomba Volly Ball Cigombong Cup</span>
+                    </div>
+                    <div class="achievement-item">
+                        <i class="fas fa-medal"></i>
+                        <span>Juara 2 Volly Ball Ivoba Cup</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="about">
+                    <h2 class="section-title"><i class="fas fa-user"></i> Tentang Saya</h2>
+                    <p>Saya adalah pelajar SMK dengan jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT). Saya memiliki minat besar dalam bidang teknologi dan olahraga, khususnya voli. Saya dikenal sebagai pribadi yang disiplin, pekerja keras, dan mampu bekerja sama dalam tim dengan baik.</p>
+                    <p>Selain fokus pada pendidikan, saya juga aktif dalam kegiatan ekstrakurikuler olahraga dan telah meraih beberapa prestasi di bidang voli. Saya selalu berusaha untuk mengembangkan diri baik dalam akademik maupun non-akademik.</p>
+                </div>
+                
+                <div class="education">
+                    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Pendidikan</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">Sekarang</div>
+                            <h3 class="timeline-title">SMK Komputama Majenang</h3>
+                            <div class="timeline-subtitle">Jurusan TJKT (Teknik Jaringan Komputer dan Telekomunikasi)</div>
+                            <p>Fokus mempelajari jaringan komputer, telekomunikasi, dan teknologi informasi.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hobbies">
+                    <h2 class="section-title"><i class="fas fa-heart"></i> Minat & Hobi</h2>
+                    <div class="hobby-item"><i class="fas fa-volleyball-ball"></i> Bermain Voli</div>
+                    <div class="hobby-item"><i class="fas fa-laptop-code"></i> Teknologi</div>
+                    <div class="hobby-item"><i class="fas fa-gamepad"></i> Bermain Game</div>
+                    <div class="hobby-item"><i class="fas fa-music"></i> Musik</div>
+                    <div class="hobby-item"><i class="fas fa-users"></i> Aktivitas Kelompok</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>CV Modern - Ajhar Al Rizky &copy; 2023</p>
+        </div>
+    </div>
+</body>
+</html>
